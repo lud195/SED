@@ -13,6 +13,13 @@ class DatabaseSeeder extends Seeder
      */
     public function run()
     {
-        // \App\Models\User::factory(10)->create();
+        // Llama a los otros seeders
+        $this->call([
+            UsuarioSeeder::class,
+            CandidatosSeeder::class,
+            
+        ]);
+        
+         \App\Models\User::factory(10)->create();
     }
 }
