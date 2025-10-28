@@ -208,6 +208,19 @@
                 </svg>
             </div>
 
+            <div class="ticket-actions" style="display: flex; justify-content: center; gap: 0.75rem; margin-top: 1.5rem;">
+    <!-- Ver Comprobante -->
+    <a href="{{ route('voto.mi_comprobante') }}" class="btn btn-primary-custom">
+        Ver Comprobante
+    </a>
+
+    <!-- No ver Comprobante -->
+    <button onclick="document.getElementById('logout-form').submit()" class="btn btn-secondary-custom">
+        Terminar
+    </button>
+</div>
+
+
             <p>Serás desconectado automáticamente en unos segundos.</p>
             
             <!-- Barra de progreso -->
@@ -215,10 +228,16 @@
                 <div class="progress-bar-inner"></div>
             </div>
             
-            <!-- Formulario oculto para el logout -->
-            <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
-                @csrf
-            </form>
+            <script>
+    setTimeout(() => {
+        document.getElementById('logout-form').submit();
+    }, 10000);
+</script>
+
+<form id="logout-form" action="{{ route('logout') }}" method="POST" style="display:none;">
+    @csrf
+</form>
+
 
         </div>
     </div>

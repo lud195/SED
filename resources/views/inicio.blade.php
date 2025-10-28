@@ -621,8 +621,8 @@
     });
 
     // --- LÓGICA DEL ESTADO DE VOTACIÓN ---
-    const inicio = new Date("2025-10-22T09:00:00"); // Asegúrate que esta fecha sea correcta
-    const fin = new Date("2025-10-23T20:00:00");   // Asegúrate que esta fecha sea correcta
+    const inicio = new Date("2025-10-25T09:00:00"); // Asegúrate que esta fecha sea correcta
+    const fin = new Date("2025-10-30T20:00:00");   // Asegúrate que esta fecha sea correcta
     const statusContainer = document.getElementById("voting-status-container");
     const statusMessage = document.getElementById("voting-status-message");
     const botonAbiertoHTML = `

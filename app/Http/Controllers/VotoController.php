@@ -7,6 +7,9 @@ use App\Models\Voto; // Asegúrate de que este modelo exista y esté correctamen
 use Illuminate\Support\Facades\Auth;
 // Quitamos Gate ya que no lo usamos aquí directamente
 // use Illuminate\Support\Facades\Gate; 
+use Illuminate\Support\Facades\Mail;
+use App\Mail\ComprobanteVotoMail;
+
 
 class VotoController extends Controller
 {
@@ -38,26 +41,40 @@ class VotoController extends Controller
             'candidato' => 'required|string'
         ]);
     
+        $numeroComprobante = 'COMP-' . strtoupper(uniqid());
+
         $voto = Voto::create([
-            'user_id' => $user->id, 
+            'user_id' => $user->id,
             'nombre_candidato' => $request->candidato,
-            'partido_candidato' => $request->candidato, // (Asumiendo que el nombre identifica al partido en tu caso)
+            'partido_candidato' => $request->candidato,
         ]);
     
-        // MARCA AL USUARIO
-        // Asegúrate de que tu tabla 'users' tenga la columna 'ha_votado' (boolean)
-        $user->ha_votado = true;
-        $user->save();
+
+
     
-        return redirect()->route('voto.comprobante', ['votoId' => $voto->id]);
+ $numeroComprobante = 'COMP-' . strtoupper(uniqid());
+$user->ha_votado = true;
+$user->numero_comprobante = $numeroComprobante;
+$user->save();
+
+    
+        // Enviar comprobante por email
+        if ($user->email) {
+            Mail::to($user->email)->send(new ComprobanteVotoMail($voto));
+        }
+    
+        return redirect()->route('voto.confirmado')->with('voto_id', $voto->id);
     }
+    
+    
 
     /**
      * Muestra la página del comprobante.
      */
     public function mostrarComprobante($votoId)
     {
-        $voto = Voto::findOrFail($votoId);
+        $voto = Voto::with('user')->findOrFail($votoId);
+
 
         // CHEQUEO DE SEGURIDAD: Solo el dueño del voto puede verlo
         if (Auth::id() != $voto->user_id) {
@@ -101,4 +118,24 @@ class VotoController extends Controller
         }
     }
     
+    public function enviarComprobante($id)
+{
+    $voto = Voto::findOrFail($id);
+    $user = Auth::user();
+
+    // Seguridad: solo el dueño del voto puede enviarlo
+    if ($user->id !== $voto->user_id) {
+        abort(403, 'Acción no autorizada.');
+    }
+
+    if (!$user->email) {
+        return back()->with('error', 'No hay un correo asociado a tu cuenta.');
+    }
+
+    // Enviar correo
+    Mail::to($user->email)->send(new ComprobanteVotoMail($voto));
+
+    return back()->with('success', 'Comprobante enviado a tu email: ' . $user->email);
+}
+
 }

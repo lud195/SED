@@ -59,10 +59,14 @@ Route::middleware(['auth'])->group(function () {
     
     // --- ¡NUEVA RUTA! Ver mi comprobante ---
     Route::get('/mi-comprobante', [VotoController::class, 'verMiComprobante'])->name('voto.mi_comprobante');
+    Route::get('/voto/enviar/{id}', [VotoController::class, 'enviarComprobante'])->name('voto.enviar');
+
     // ----------------------------------------
 
     // Estadísticas
     Route::get('/estadisticas', [EstadisticasController::class, 'index'])->name('estadisticas');
+
+    
 
 });
 

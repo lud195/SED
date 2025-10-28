@@ -264,6 +264,8 @@
 
                 $curso = Auth::user()->curso ?? '1ro';
                 $candidatos = $candidatosPorCurso[$curso] ?? $candidatosPorCurso['1ro'];
+
+                shuffle($candidatos);
             @endphp
 
             @foreach($candidatos as $candidato)

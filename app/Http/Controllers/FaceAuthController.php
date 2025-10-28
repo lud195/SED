@@ -27,17 +27,18 @@ class FaceAuthController extends Controller
             ['id' => 7, 'dni' => '', 'foto' => url('images/user7.jpg')],
             ['id' => 8, 'dni' => '', 'foto' => url('images/user8.jpg')],
             ['id' => 9, 'dni' => '', 'foto' => url('images/user9.jpg')],
-
+            ['id' => 10, 'dni' => '', 'foto' => url('images/user10.jpg')],
             ['id' => 11, 'dni' => '', 'foto' => url('images/user11.jpg')],
             ['id' => 13, 'dni' => '', 'foto' => url('images/user13.jpg')],
             ['id' => 14, 'dni' => '', 'foto' => url('images/user14.jpg')],
             ['id' => 15, 'dni' => '', 'foto' => url('images/user15.jpg')],
-
+            ['id' => 16, 'dni' => '', 'foto' => url('images/user16.jpg')],
             ['id' => 17, 'dni' => '', 'foto' => url('images/user17.jpg')],
             ['id' => 18, 'dni' => '', 'foto' => url('images/user18.jpg')],
             ['id' => 19, 'dni' => '', 'foto' => url('images/user19.jpg')],
-            ['id' => 20, 'dni' => '', 'foto' => url('')],
+            ['id' => 20, 'dni' => '', 'foto' => url('images/user20.jpg')],
             ['id' => 21, 'dni' => '', 'foto' => url('')],
+            ['id' => 22, 'dni' => '', 'foto' => url('images/user22.jpg')],
         ]);
     }
 

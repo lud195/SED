@@ -202,19 +202,22 @@
             <div class="ticket-body">
                 <p>Tu voto ha sido registrado con el siguiente comprobante:</p>
                 <!-- NÚMERO DE COMPROBANTE -->
-                <h1>VOTO-{{ $voto->id }}</h1>
+                <h1>{{ $voto->user->numero_comprobante }}</h1>
+
+
                 
-                <p><strong>Candidato:</strong> {{ $voto->nombre_candidato }}</p>
                 <!-- CORRECCIÓN: Comprueba si created_at existe antes de formatear -->
-                <p><strong>Fecha:</strong> {{ $voto->created_at ? $voto->created_at->format('d/m/Y H:i') : 'No disponible' }} hs</p>
+                <p><strong>Fecha:</strong> {{ now()->format('d/m/Y H:i') }} hs</p>
+
             </div>
             
             <!-- Acciones -->
             <div class="ticket-actions">
                 <!-- Botón de Email (aún no funcional, solo visual) -->
-                <a href="#" class="btn btn-secondary-custom">
-                    <i class="bi bi-envelope"></i> Enviar copia al Email
-                </a>
+<a href="{{ route('voto.enviar', $voto->id) }}" class="btn btn-secondary-custom">
+    <i class="bi bi-envelope"></i> Enviar copia al Email
+</a>
+
                 
                 <!-- Botón de Imprimir (o Guardar como PDF) -->
                 <button onclick="window.print()" class="btn btn-secondary-custom">

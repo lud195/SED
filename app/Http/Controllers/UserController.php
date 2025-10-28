@@ -79,11 +79,21 @@ class UserController extends Controller
             'curso' => '5to',
             'mesa' => null, // la mesa se asignará automáticamente cuando inicie sesión
         ],
+
         'user9' => [
             'nombre' => 'PEREZ ZURAKOWSKI, FERNANDO NICOLAS',
             'edad' => 17,
             'email' => 'fernando.perez@esim.edu.ar',
             'dni' => '48198083',
+            'curso' => '5to',
+            'mesa' => null, // la mesa se asignará automáticamente cuando inicie sesión
+        ],
+
+        'user10' => [
+            'nombre' => 'RINDFLEISCH, ANA',
+            'edad' => 17,
+            'email' => 'Rindfleisch.ana@esim.edu.ar',
+            'dni' => '48612201',
             'curso' => '5to',
             'mesa' => null, // la mesa se asignará automáticamente cuando inicie sesión
         ],
@@ -111,13 +121,23 @@ class UserController extends Controller
             'dni' => '48266018',
             'curso' => '5to',
             'mesa' => null, // la mesa se asignará automáticamente cuando inicie sesión
-        ],        
+        ], 
+
         'user15' => [
             'nombre' => 'ROMERO NUÑEZ, BRISA MAYLEN', 
             'edad' => 17, 
             'email' => 'brisa.romero@esim.edu.ar', 
             'dni' => '48826140',
             'curso' => '5to',
+            'mesa' => null, // la mesa se asignará automáticamente cuando inicie sesión
+        ],
+
+        'user16' => [
+            'nombre' => 'HORORODESKI, FRANCISCO', 
+            'edad' => 16, 
+            'email' => 'francisco.hororodeski@esim.edu.ar', 
+            'dni' => '50114782',
+            'curso' => '3ro A',
             'mesa' => null, // la mesa se asignará automáticamente cuando inicie sesión
         ],
 
@@ -129,6 +149,7 @@ class UserController extends Controller
             'curso' => '5to',
             'mesa' => null, // la mesa se asignará automáticamente cuando inicie sesión
         ],
+        
         'user18' => [
             'nombre' => 'ZARZA, GABRIEL LISANDRO', 
             'edad' => 18, 
@@ -139,20 +160,20 @@ class UserController extends Controller
         ],
 
         'user19' => [
-            'nombre' => 'ARIAS, MARIA LAURA', 
-            'edad' => 36, 
-            'email' => 'laura.arias@esim.edu.ar', 
-            'dni' => '33791198',
-            'curso' => '4to',
+            'nombre' => 'PIRIZ, VITALE LUCIANO​', 
+            'edad' => 17, 
+            'email' => 'luciano.piriz@esi.edu.ar', 
+            'dni' => '48950772​',
+            'curso' => '5to',
             'mesa' => null, // la mesa se asignará automáticamente cuando inicie sesión
         ],
 
         'user20' => [
-            'nombre' => 'PIRIZ VITALE, LUCIANO', 
-            'edad' =>17, 
-            'email' => 'pirizvitaleluciano@gmail.com', 
-            'dni' => '48950772',
-            'curso' => '5to',
+            'nombre' => 'DUARTE, FEDERICO JOEL',
+            'edad' => 15,
+            'email' => 'federico.duarte@esim.edu.ar',
+            'dni' => '49992124',
+            'curso' => '3ro C',
             'mesa' => null, // la mesa se asignará automáticamente cuando inicie sesión
         ],
 
@@ -165,6 +186,14 @@ class UserController extends Controller
             'mesa' => null, // la mesa se asignará automáticamente cuando inicie sesión
         ],
 
+        'user22' => [
+            'nombre' => 'FLAVIA, BOJANOVICH',
+            'edad' => 25,
+            'email' => 'flavia.bojanovich@esim.edu.ar',
+            'dni' => '33333333',
+            'curso' => '5to C',
+            'mesa' => null, // la mesa se asignará automáticamente cuando inicie sesión
+        ],
 
     ];
 

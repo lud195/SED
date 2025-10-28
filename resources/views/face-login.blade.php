@@ -338,7 +338,7 @@ nextBtn.addEventListener("click", async () => {
 renderStep();
 
 const labels = ['user0','user1','user2','user3','user4','user5','user6','user7',
-'user8','user9','userDNI','user11','user13','user14','user15','user17','user18','user19'];
+'user8','user9','userDNI','user11','user13','user14','user15','user16','user17','user18','user19', 'user20', 'user22'];
 
 async function cargarModelos() {
   // --- ¡MODIFICADO! Se añade clase .loading ---
