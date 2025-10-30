@@ -160,13 +160,14 @@ class UserController extends Controller
         ],
 
         'user19' => [
-            'nombre' => 'PIRIZ, VITALE LUCIANO​', 
-            'edad' => 17, 
-            'email' => 'luciano.piriz@esi.edu.ar', 
-            'dni' => '48950772​',
+            'nombre' => 'PIRIZ, VITALE LUCIANO',
+            'edad' => 17,
+            'email' => 'luciano.piriz@esi.edu.ar',
+            'dni' => '48950772',
             'curso' => '5to',
             'mesa' => null, // la mesa se asignará automáticamente cuando inicie sesión
         ],
+        
 
         'user20' => [
             'nombre' => 'DUARTE, FEDERICO JOEL',

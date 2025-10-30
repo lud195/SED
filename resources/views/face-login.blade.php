@@ -338,7 +338,7 @@ nextBtn.addEventListener("click", async () => {
 renderStep();
 
 const labels = ['user0','user1','user2','user3','user4','user5','user6','user7',
-'user8','user9','userDNI','user11','user13','user14','user15','user16','user17','user18','user19', 'user20', 'user22'];
+'user8','user9','user10', 'user11','user13','user14','user15','user16','user17','user18','user19', 'user20', 'user22'];
 
 async function cargarModelos() {
   // --- ¡MODIFICADO! Se añade clase .loading ---
@@ -463,45 +463,61 @@ async function iniciarCamara() {
                     </div>
                   `;
 
-                  // Sí, soy yo
-                  document.getElementById('btnYes').addEventListener('click', () => {
-                    const dniContainer = document.getElementById('dniContainer');
-                    dniContainer.innerHTML = `
-                      <label style="font-weight: 500;">Últimos 3 dígitos DNI:</label><br>
-                      <input type="text" id="dniInput" maxlength="3" class="input-custom">
-                      <button id="verificarDNI">Verificar</button>
-                    `;
-                    document.getElementById('verificarDNI').addEventListener('click', () => {
-                        const dniInput = document.getElementById('dniInput').value;
-                        if(data.dni && dniInput === data.dni.slice(-3)){
-                            fetch('/face-login/confirm', {
-                                method: 'POST',
-                                headers: {
-                                    'Content-Type': 'application/json',
-                                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
-                                },
-                                body: JSON.stringify({ email: data.email, nombre: data.nombre, curso: data.curso, mesa: data.mesa, dni: data.dni })
-                            })
-                            .then(res => res.json())
-                            .then(res => {
-                                if(res.success){
-                                    statusDiv.innerHTML = "✅ DNI verificado. Redirigiendo...";
-                                    statusDiv.classList.remove('loading');
-                                    clearInterval(interval);
-                                    if(canvas) canvas.remove();
-                                    window.location.href = res.redirect;
-                                } else {
-                                    statusDiv.innerHTML = "❌ " + res.message;
-                                    reiniciarDeteccion();
-                                }
-                            });
-                        } else {
-                            statusDiv.innerHTML = "❌ DNI incorrecto. Intenta nuevamente.";
-                            statusDiv.classList.remove('loading');
-                            document.getElementById('dniInput').value = "";
-                        }
-                    });
-                  });
+// Sí, soy yo
+document.getElementById('btnYes').addEventListener('click', () => {
+    const dniContainer = document.getElementById('dniContainer');
+    let intentos = 0; // contador de intentos
+
+    dniContainer.innerHTML = `
+      <label style="font-weight: 500;">Últimos 3 dígitos DNI:</label><br>
+      <input type="text" id="dniInput" maxlength="3" class="input-custom">
+      <button id="verificarDNI">Verificar</button>
+    `;
+
+    const verificarBtn = document.getElementById('verificarDNI');
+
+    verificarBtn.addEventListener('click', () => {
+        const dniInput = document.getElementById('dniInput').value;
+
+        if (data.dni && dniInput === data.dni.slice(-3)) {
+            fetch('/face-login/confirm', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+                },
+                body: JSON.stringify({ email: data.email, nombre: data.nombre, curso: data.curso, mesa: data.mesa, dni: data.dni })
+            })
+            .then(res => res.json())
+            .then(res => {
+                if(res.success){
+                    statusDiv.innerHTML = "✅ DNI verificado. Redirigiendo...";
+                    statusDiv.classList.remove('loading');
+                    clearInterval(interval);
+                    if(canvas) canvas.remove();
+                    window.location.href = res.redirect;
+                } else {
+                    statusDiv.innerHTML = "❌ " + res.message;
+                    reiniciarDeteccion();
+                }
+            });
+        } else {
+            intentos++;
+            if(intentos >= 3){
+                statusDiv.innerHTML = "❌ DNI inválido. No se pudo verificar tu identidad. Volviendo al inicio...";
+                statusDiv.classList.remove('loading');
+                setTimeout(() => {
+                    location.reload(); // vuelve al inicio
+                }, 2000);
+            } else {
+                statusDiv.innerHTML = `❌ DNI incorrecto. Te quedan ${3 - intentos} intento(s).`;
+                statusDiv.classList.remove('loading');
+                document.getElementById('dniInput').value = "";
+            }
+        }
+    });
+});
+
 
                   // No soy yo
                   document.getElementById('btnNo').addEventListener('click', () => {

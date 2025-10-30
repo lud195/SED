@@ -37,5 +37,11 @@ class EstadisticasController extends Controller
         }
 
         return view('estadisticas', compact('data'));
+
+        
     }
+
+
+    
 }
+

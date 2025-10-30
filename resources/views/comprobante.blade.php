@@ -184,7 +184,7 @@
 
     <!-- HEADER -->
     <div class="header">
-        <h1>Sistema de Votación - Misiones</h1>
+        <h1>SED</h1>
     </div>
 
     <!-- Contenido Principal -->

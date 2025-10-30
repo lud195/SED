@@ -6,7 +6,7 @@
   <!-- CSRF Token para Laravel -->
   <meta name="csrf-token" content="{{ csrf_token() }}">
   
-  <title>Sistema de Votación - Misiones</title>
+  <title>SED - Sistema Electoral Digital</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -360,15 +360,20 @@
     }
     
     #chat-header {
-      background: var(--primary-celeste);
-      color: white;
-      padding: 12px 15px;
-      font-weight: 600;
-      font-size: 1.1rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+    background: var(--primary-celeste);
+    color: white;
+    padding: 12px 15px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+    margin-top: 10px; /* separa del borde de la pantalla */
+}
+
     #close-chat-btn {
       background: none;
       border: none;
@@ -380,16 +385,19 @@
     #close-chat-btn:hover { opacity: 1; }
 
     #chat-messages {
-      flex: 1;
-      overflow-y: auto;
-      padding: 12px;
-      background: #f8f9ff;
-      font-size: 0.95rem;
-      min-height: 250px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+    background: #f8f9ff;
+    font-size: 0.95rem;
+    min-height: 300px; /* más alto */
+    max-height: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border-bottom: 1px solid #dee2e6;
+}
+
     
     .message {
       padding: 10px 15px;
@@ -398,18 +406,40 @@
       max-width: 85%;
     }
     .message.bot {
-      background: #e9ecef;
-      color: #333;
-      align-self: flex-start;
-      border-bottom-left-radius: 4px;
-    }
-    .message.user {
-      background: var(--primary-celeste);
-      color: white;
-      align-self: flex-end;
-      border-bottom-right-radius: 4px;
-    }
+    background: #e9ecef;
+    color: #333;
+    align-self: flex-start;
+    border-radius: 18px 18px 18px 4px;
+    padding: 10px 14px;
+}
+.message.user {
+    background: var(--primary-celeste);
+    color: white;
+    align-self: flex-end;
+    border-radius: 18px 18px 4px 18px;
+    padding: 10px 14px;
+}
     
+    .message.bot::before,
+.message.user::before {
+    content: '';
+    display: inline-block;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+.message.bot::before {
+    background: url('/images/bot-icon.png') center/cover no-repeat;
+}
+
+.message.user::before {
+    background: url('/images/user-icon.png') center/cover no-repeat;
+}
+
+
     #chat-quick-replies {
       display: flex;
       flex-wrap: wrap; 
@@ -470,7 +500,7 @@
 
   <!-- HEADER -->
   <div class="header">
-    <h2>Sistema de Votación - Misiones</h2>
+    <h2>SED - Sistema Electoral Digital</h2>
     <div class="position-relative">
       <button id="user-btn"><i class="bi bi-person-fill fs-5"></i></button>
       
@@ -498,7 +528,8 @@
 
   <!-- HERO -->
   <div class="hero">
-    <h1>Bienvenido al Sistema de Votación Digital</h1>
+    <h1>Bienvenido a SED</h1>
+
     <p>Vota de manera segura, rápida y confiable desde cualquier dispositivo. Este sistema es oficial del Estado de Misiones.</p>
     
     <div id="voting-status-container" class="mt-3" style="min-height: 80px;">
@@ -572,6 +603,7 @@
   </button>
 
   <!-- CARD CHATBOT -->
+ 
   <div id="chatbot-card">
     <div class="card-body d-flex flex-column p-0">
         <div id="chat-header">
@@ -652,28 +684,94 @@
     actualizarBoton();
     setInterval(actualizarBoton, 60000); 
 
-    // --- LÓGICA DEL CHATBOT ---
-    // (Sin cambios, se mantiene igual)
-    const chatbotBtn = document.getElementById('chatbot-btn');
-    const chatbotCard = document.getElementById('chatbot-card');
-    const closeChatBtn = document.getElementById('close-chat-btn');
-    const messagesContainer = document.getElementById('chat-messages');
-    const inputField = document.getElementById('chat-input');
-    const sendBtn = document.getElementById('chat-send-btn');
-    const quickRepliesContainer = document.getElementById('chat-quick-replies');
-    chatbotBtn.addEventListener('click', () => { chatbotCard.style.display = 'block'; });
-    closeChatBtn.addEventListener('click', () => { chatbotCard.style.display = 'none'; });
-    sendBtn.addEventListener('click', sendMessage);
-    inputField.addEventListener('keypress', function(e) { if (e.key === 'Enter') { e.preventDefault(); sendMessage(); } });
-    quickRepliesContainer.addEventListener('click', function(e) { if (e.target.classList.contains('quick-reply')) { const message = e.target.getAttribute('data-message'); inputField.value = message; sendMessage(message); } });
-    function sendMessage(messageOverride = null) { const message = messageOverride || inputField.value.trim(); if (message === '') return; appendMessage(message, 'user'); inputField.value = ''; fetch('/chatbot', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content') }, body: JSON.stringify({ message: message }) }).then(response => { if (!response.ok) { throw new Error('Error de red o servidor'); } return response.json(); }).then(data => { appendMessage(data.reply, 'bot'); }).catch(error => { console.error('Error en fetch:', error); appendMessage('Lo siento, hubo un error de conexión con el asistente.', 'bot'); }); }
-    function appendMessage(text, sender) { const messageDiv = document.createElement('div'); messageDiv.classList.add('message', sender); messageDiv.innerHTML = text; messagesContainer.appendChild(messageDiv); messagesContainer.scrollTop = messagesContainer.scrollHeight; }
+// --- LÓGICA DEL CHATBOT ---
+const chatbotBtn = document.getElementById('chatbot-btn');
+const chatbotCard = document.getElementById('chatbot-card');
+const closeChatBtn = document.getElementById('close-chat-btn');
+const messagesContainer = document.getElementById('chat-messages');
+const inputField = document.getElementById('chat-input');
+const sendBtn = document.getElementById('chat-send-btn');
+const quickRepliesContainer = document.getElementById('chat-quick-replies');
 
-    // Mostrar mensajes flash (info/error) - Hacer que desaparezcan después de 5 segundos
-    const infoAlert = document.querySelector('.alert-info');
-    const errorAlert = document.querySelector('.alert-danger');
-    if(infoAlert) { setTimeout(() => { infoAlert.style.transition = 'opacity 0.5s ease-out'; infoAlert.style.opacity = '0'; setTimeout(() => infoAlert.style.display = 'none', 500); }, 5000); }
-    if(errorAlert) { setTimeout(() => { errorAlert.style.transition = 'opacity 0.5s ease-out'; errorAlert.style.opacity = '0'; setTimeout(() => errorAlert.style.display = 'none', 500); }, 5000); }
+// Abrir/cerrar chat
+chatbotBtn.addEventListener('click', () => { chatbotCard.style.display = 'block'; });
+closeChatBtn.addEventListener('click', () => { chatbotCard.style.display = 'none'; });
+
+// Enviar mensaje
+sendBtn.addEventListener('click', sendMessage);
+inputField.addEventListener('keypress', function(e) { 
+    if (e.key === 'Enter') { 
+        e.preventDefault(); 
+        sendMessage(); 
+    } 
+});
+
+// Respuesta rápida del menú
+quickRepliesContainer.addEventListener('click', function(e) { 
+    if (e.target.classList.contains('quick-reply')) { 
+        const message = e.target.getAttribute('data-message'); 
+        inputField.value = message; 
+        sendMessage(message); 
+    } 
+});
+
+// Función para enviar mensaje al backend
+function sendMessage(messageOverride = null) {
+    const message = messageOverride || inputField.value.trim();
+    if (message === '') return;
+
+    appendMessage(message, 'user');
+    inputField.value = '';
+
+    fetch('/chatbot', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+        },
+        body: JSON.stringify({ message: message })
+    })
+    .then(response => {
+        if (!response.ok) throw new Error('Error de red o servidor');
+        return response.json();
+    })
+    .then(data => {
+        appendMessage(data.reply, 'bot');
+        // Control de visibilidad del menú según show_menu
+        quickRepliesContainer.style.display = data.show_menu ? 'flex' : 'none';
+    })
+    .catch(error => {
+        console.error('Error en fetch:', error);
+        appendMessage('Lo siento, hubo un error de conexión con el asistente.', 'bot');
+    });
+}
+
+// Añadir mensaje al chat
+function appendMessage(text, sender) {
+    const messageDiv = document.createElement('div');
+    messageDiv.classList.add('message', sender);
+    messageDiv.innerHTML = text;
+    messagesContainer.appendChild(messageDiv);
+    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+}
+
+// Mensajes flash que desaparecen
+const infoAlert = document.querySelector('.alert-info');
+const errorAlert = document.querySelector('.alert-danger');
+if(infoAlert) {
+    setTimeout(() => {
+        infoAlert.style.transition = 'opacity 0.5s ease-out';
+        infoAlert.style.opacity = '0';
+        setTimeout(() => infoAlert.style.display = 'none', 500);
+    }, 5000);
+}
+if(errorAlert) {
+    setTimeout(() => {
+        errorAlert.style.transition = 'opacity 0.5s ease-out';
+        errorAlert.style.opacity = '0';
+        setTimeout(() => errorAlert.style.display = 'none', 500);
+    }, 5000);
+}
 
   </script>
 

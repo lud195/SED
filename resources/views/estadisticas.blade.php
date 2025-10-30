@@ -143,10 +143,12 @@
     <div class="filter-container">
       <label for="cursoSelect">Selecciona un curso:</label>
       <select id="cursoSelect">
-          @foreach($data as $curso => $info)
-              <option value="{{ $curso }}">{{ $curso }}</option>
-          @endforeach
-      </select>
+    <option value="todos">Todos los cursos</option>
+    @foreach($data as $curso => $info)
+        <option value="{{ $curso }}">{{ $curso }}</option>
+    @endforeach
+</select>
+
     </div>
 
     <div class="chart-container">
@@ -200,15 +202,42 @@ function getCssColor(colorVar) {
     return getComputedStyle(document.documentElement).getPropertyValue(colorVar.match(/\((.*?)\)/)[1]).trim();
 }
 
-function actualizarGraficos(curso) {
-    const info = data[curso];
+function calcularTotales(data) {
+    let totalRegistrados = 0;
+    let totalVotaron = 0;
+    let candidatosGlobal = {};
 
-    // --- ¡CORREGIDO! Gráfico de Torta: Votaron vs No Votaron ---
-    if(participacionChart) participacionChart.destroy();
-    
-    // Corrección lógica: No Votaron = Registrados - Votaron
+    for (const curso in data) {
+        totalRegistrados += data[curso].registrados;
+        totalVotaron += data[curso].votaron;
+
+        for (const [cand, votos] of Object.entries(data[curso].candidatos)) {
+            candidatosGlobal[cand] = (candidatosGlobal[cand] || 0) + votos;
+        }
+    }
+
+    const porcentaje = totalRegistrados > 0 ? ((totalVotaron / totalRegistrados) * 100).toFixed(1) : 0;
+
+    return {
+        registrados: totalRegistrados,
+        votaron: totalVotaron,
+        candidatos: candidatosGlobal,
+        porcentaje
+    };
+}
+
+function actualizarGraficos(curso) {
+    // Si selecciona "todos", calcula totales globales
+    const info = curso === 'todos' ? calcularTotales(data) : data[curso];
+
+    // Destruir gráficos previos
+    if (participacionChart) participacionChart.destroy();
+    if (candidatoChart) candidatoChart.destroy();
+
+    // --- Gráfico de Torta: Participación ---
     const noVotaron = info.registrados - info.votaron;
-    
+    const porcentaje = info.porcentaje ?? ((info.votaron / info.registrados) * 100).toFixed(1);
+
     participacionChart = new Chart(participacionCtx, {
         type: 'doughnut',
         data: {
@@ -217,7 +246,7 @@ function actualizarGraficos(curso) {
                 data: [info.votaron, noVotaron],
                 backgroundColor: [
                     getCssColor(statusColors['Votaron']),
-                    statusColors['No Votaron'] // El gris claro puede ser estático
+                    statusColors['No Votaron']
                 ],
                 borderColor: '#fff',
                 borderWidth: 2
@@ -230,36 +259,40 @@ function actualizarGraficos(curso) {
                 tooltip: {
                     callbacks: {
                         label: function(context) {
-                            let label = context.label || '';
-                            let value = context.raw;
-                            let total = context.chart.getDatasetMeta(0).total;
-                            let percentage = ((value / total) * 100).toFixed(1) + '%';
-                            return `${label}: ${value} (${percentage})`;
+                            const label = context.label;
+                            const value = context.raw;
+                            const total = context.dataset.data.reduce((a,b)=>a+b,0);
+                            const perc = ((value / total) * 100).toFixed(1);
+                            return `${label}: ${value} (${perc}%)`;
                         }
                     }
                 }
             }
-        }
+        },
+        plugins: [{
+            id: 'porcentajeCentro',
+            afterDraw(chart) {
+                const {ctx, chartArea:{width,height}} = chart;
+                ctx.save();
+                ctx.font = 'bold 22px Inter';
+                ctx.fillStyle = '#333';
+                ctx.textAlign = 'center';
+                ctx.fillText(`${porcentaje}%`, chart.width / 2, chart.height / 2 + 10);
+            }
+        }]
     });
 
-    // --- ¡MEJORADO! Gráfico de Barras: Votos por candidato ---
-    if(candidatoChart) candidatoChart.destroy();
-    
+    // --- Gráfico de Barras: Votos por Candidato ---
     const candidateLabels = Object.keys(info.candidatos);
     const candidateVotes = Object.values(info.candidatos);
-    
-    // Asigna colores basado en el mapa 'partyColors'
+
     const backgroundColors = candidateLabels.map(label => {
         const colorName = partyColors[label] || partyColors['default'];
-        // Revisa si es una variable CSS
-        if (colorName.startsWith('var(')) {
-            return getCssColor(colorName);
-        }
-        return colorName;
+        return colorName.startsWith('var(') ? getCssColor(colorName) : colorName;
     });
 
     candidatoChart = new Chart(candidatoCtx, {
-        type: 'bar', // Cambiado a 'bar' (vertical) para mejor look metalizado
+        type: 'bar',
         data: {
             labels: candidateLabels,
             datasets: [{
@@ -270,20 +303,19 @@ function actualizarGraficos(curso) {
             }]
         },
         options: {
-            indexAxis: 'x', // Eje X para las etiquetas
+            indexAxis: 'x',
             responsive: true,
             plugins: { legend: { display: false } },
             scales: { 
                 y: { 
                     beginAtZero: true,
-                    ticks: {
-                        stepSize: 1 // Asegura que los votos sean números enteros
-                    }
+                    ticks: { stepSize: 1 }
                 } 
             }
         }
     });
 }
+
 
 // Evento select
 document.getElementById('cursoSelect').addEventListener('change', (e) => {

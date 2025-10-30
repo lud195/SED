@@ -134,7 +134,7 @@
 
     <!-- HEADER -->
     <div class="header">
-        <h1><i class="bi bi-check2-square"></i> Sistema de Votación</h1>
+        <h1><i class="bi bi-check2-square"></i> SED - Sistema Electoral Digital</h1>
     </div>
 
     <!-- Contenido principal -->

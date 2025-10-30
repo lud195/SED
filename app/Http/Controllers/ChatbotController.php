@@ -19,87 +19,160 @@ class ChatbotController extends Controller
     public function handle(Request $request)
     {
         try {
-            $message = strtolower(trim($request->input('message')));
-            $response = '';
-            
-            $state = $request->session()->get('chatbot_state');
-
-            if ($state == 'awaiting_dni') {
-                $response = $this->findVotingPlace($message, $request);
-            } else {
+            $messageRaw = $request->input('message');
+            $message = $this->normalize($messageRaw);
+    
+            $state = $request->session()->get('chatbot_state', '');
+            $user = Auth::user();
+    
+            // Si estamos esperando DNI
+            if ($state === 'awaiting_dni') {
+                $response = $this->findVotingPlace($messageRaw, $request);
+                return response()->json(['reply' => $response, 'show_menu' => false]);
+            }
+    
+            $inicio = new \DateTime("2025-10-25T09:00:00");
+            $fin = new \DateTime("2025-10-30T20:00:00");
+    
+            // Preguntas y keywords
+            $preguntas = [
+                'saludo' => [
+                    'keywords' => ['hola','saludar','menu'],
+                    'response' => '¡Hola! 👋 Soy tu asistente de votación. ¿Cómo puedo ayudarte? Seleccione una opcion del menu por favor.'
+                ],
+                'mesa' => [
+                    'keywords' => ['mesa','donde','voto','escuela','ubicación'],
+                    'response' => $user && $user->mesa
+                        ? "¡Hola ".ucwords(strtolower($user->nombre))."! Tu mesa asignada es la **Mesa " . $user->mesa . "**."
+                        : 'Por favor ingresa tu número de DNI.'
+                ],
+                'como_votar' => [
+                    'keywords' => ['votar','cómo','hacer','proceso'],
+                    'response' => 'Es simple: 1. Revisá tus datos. 2. Seleccioná tu candidato. 3. Confirmá tu voto. 4. Generá tu comprobante. ¡Y listo!'
+                ],
+                'ha_votado' => [
+                    'keywords' => ['ya vote','ya voté','voté','voto','votaste'],
+                    'response' => $user && $user->ha_votado
+                        ? '¡Sí! Ya emitiste tu voto.'
+                        : 'Aún no registramos tu voto.'
+                ],
+                'info_candidatos' => [
+                    'keywords' => ['candidatos','listas','propuestas'],
+                    'response' => function($user) {
+                        $curso = $user->curso ?? '1ro';
                 
-                $user = Auth::user(); // Obtenemos el usuario logueado
-
-                switch ($message) {
-                    case 'hola':
-                    case 'menu':
-                    case 'saludar':
-                        $response = '¡Hola! 👋 Soy tu asistente de votación. ¿Cómo puedo ayudarte?';
-                        break;
-                    
-                    case '¿en qué mesa voto?':
-                        if ($user && isset($user['mesa']) && $user['mesa'] !== null) {
-                            $response = "¡Hola "."!".ucwords(strtolower($user['nombre']))."! Tu mesa asignada es la **Mesa " . $user['mesa'] . "**. Es la misma que ves en la tarjeta 'Tus Datos'.";
-                        } else {
-                            $response = 'Parece que no has iniciado sesión o no tienes mesa. Para buscar en el padrón, por favor ingresa tu número de DNI.';
-                            $request->session()->put('chatbot_state', 'awaiting_dni');
+                        $candidatosPorCurso = [
+                            '1ro' => [
+                                ['nombre' => 'Partido Aventura', 'numero' => '101'],
+                                ['nombre' => 'Movimiento Joven', 'numero' => '102'],
+                                ['nombre' => 'Frente Futuro', 'numero' => '103']
+                            ],
+                            '2do' => [
+                                ['nombre' => 'Alianza Saber', 'numero' => '201'],
+                                ['nombre' => 'Partido Avance', 'numero' => '202'],
+                                ['nombre' => 'Nuevo Horizonte', 'numero' => '203']
+                            ],
+                            '3ro' => [
+                                ['nombre' => 'Frente Unidad', 'numero' => '301'],
+                                ['nombre' => 'Partido Innovación', 'numero' => '302'],
+                                ['nombre' => 'Cultura y Cambio', 'numero' => '303']
+                            ],
+                            '4to' => [
+                                ['nombre' => 'Revolución Verde', 'numero' => '401'],
+                                ['nombre' => 'Fuerza Estudiantil', 'numero' => '402'],
+                                ['nombre' => 'Progreso', 'numero' => '403']
+                            ],
+                            '5to' => [
+                                ['nombre' => 'Líderes del Mañana', 'numero' => '501'],
+                                ['nombre' => 'Alianza Evolución', 'numero' => '502'],
+                                ['nombre' => 'Renovación Total', 'numero' => '503']
+                            ],
+                        ];
+                
+                        $candidatos = $candidatosPorCurso[$curso] ?? $candidatosPorCurso['1ro'];
+                
+                        $html = "Candidatos para tu curso ($curso):<br>";
+                        foreach ($candidatos as $c) {
+                            $html .= "• <strong>{$c['nombre']}</strong> (Lista {$c['numero']})<br>";
                         }
-                        break;
-
-                    case '¿cómo votar?':
-                        $response = 'Es simple: 1. Revisa tus datos. 2. Selecciona tu candidato. 3. Confirma tu voto. ¡Listo!';
-                        break;
-
-                    // --- ¡NUEVA FUNCIÓN AÑADIDA! ---
-                    case '¿ya voté?':
-                        // NOTA: Tu 'VotoController' debe guardar 'ya_voto' => true
-                        // en la sesión (Auth::user()) cuando el voto se confirma.
-                        if ($user && isset($user['ya_voto']) && $user['ya_voto'] === true) {
-                            $response = "¡Sí! Veo en el sistema que ya emitiste tu voto. ¡Gracias por participar!";
-                        } else {
-                            $response = "Aún no registramos tu voto. Puedes hacerlo desde el botón 'Empezar a Votar' (cuando la votación esté habilitada).";
-                        }
-                        break;
-
-                    // --- ¡NUEVA FUNCIÓN AÑADIDA! ---
-                    case 'info candidatos':
-                    case '¿quiénes son los candidatos?':
-                        // Puedes cambiar esto por los nombres reales
-                        $response = "Se presentan dos listas: <br>
-                                     <strong>Lista A:</strong> (Nombre del candidato A) <br>
-                                     <strong>Lista B:</strong> (Nombre del candidato B) <br>
-                                     Puedes ver sus propuestas en la sección 'Votar'.";
-                        break;
-
-                    // --- ¡NUEVA FUNCIÓN AÑADIDA! ---
-                    case 'horarios':
-                    case '¿cuándo se puede votar?':
-                        // Saco las fechas de tu JS de inicio.blade.php
-                        $response = "La votación está habilitada desde el 18/10/2025 a las 09:00 hs hasta el 20/10/2025 a las 20:00 hs.";
-                        break;
-
-                    case 'gracias':
-                        $response = '¡De nada! Un placer ayudarte.';
-                        break;
-
-                    default:
-                        $response = 'No entendí esa consulta. Puedes elegir una de las opciones o escribir "menu".';
-                        break;
+                
+                        return $html;
+                    }
+                ],
+                
+                'horarios' => [
+                    'keywords' => ['horario','fecha','votación','abrir','cerrar'],
+                    'response' => "La votación está habilitada desde el ".$inicio->format('d/m/Y H:i')." hasta el ".$fin->format('d/m/Y H:i')."."
+                ],
+                'gracias' => [
+                    'keywords' => ['gracias','ok','perfecto'],
+                    'response' => '¡De nada! Un placer ayudarte.'
+                ]
+            ];
+    
+            // Coincidencia difusa y por keywords
+            $mejor = null;
+            $distMin = 3;
+            foreach ($preguntas as $key => $data) {
+                foreach ($data['keywords'] as $keyword) {
+                    $dist = levenshtein($message, $this->normalize($keyword));
+                    if ($dist < $distMin) {
+                        $distMin = $dist;
+                        $mejor = $key;
+                    }
                 }
             }
+    
+            if (!$mejor) {
+                foreach ($preguntas as $key => $data) {
+                    foreach ($data['keywords'] as $keyword) {
+                        if (strlen($keyword) > 3 && str_contains($message, $this->normalize($keyword))) {
+                            $mejor = $key;
+                            break 2;
+                        }
+                    }
+                }
+            }
+    
+            // Generar respuesta y show_menu
+            if ($mejor) {
+                $response = is_callable($preguntas[$mejor]['response'])
+    ? $preguntas[$mejor]['response']($user)
+    : $preguntas[$mejor]['response'];
 
-            return response()->json(['reply' => $response]);
-
+                $show_menu = ($mejor === 'saludo'); // menú solo aparece en saludo/menu
+            } else {
+                $relacionadas = [];
+                foreach ($preguntas as $key => $data) {
+                    foreach ($data['keywords'] as $keyword) {
+                        if (strlen($keyword) > 3 && str_contains($message, $this->normalize($keyword))) {
+                            $relacionadas[] = $keyword;
+                            break;
+                        }
+                    }
+                }
+                $response = $relacionadas
+                    ? 'No entendí tu consulta exactamente. Quizás te interesen:<br>• '.implode('<br>• ', $relacionadas)
+                    : 'No entendí esa consulta. Puedes escribir otra pregunta.';
+                $show_menu = false;
+            }
+    
+            return response()->json(['reply' => $response, 'show_menu' => $show_menu]);
+    
         } catch (\Exception $e) {
-            Log::error('Error en ChatbotController: ' . $e->getMessage() . ' en línea ' . $e->getLine());
-            return response()->json(['reply' => 'Lo siento, hubo un error interno. Ya estamos trabajando en ello.'], 500);
+            Log::error('Error en ChatbotController: '.$e->getMessage().' línea '.$e->getLine());
+            return response()->json(['reply'=>'Error interno', 'show_menu'=>false],500);
         }
     }
+    
+    private function normalize($txt) {
+        $txt = strtolower(trim($txt));
+        $txt = str_replace(['á','é','í','ó','ú','ü'], ['a','e','i','o','u','u'], $txt);
+        $txt = preg_replace('/[¿?¡!.,]/', '', $txt);
+        return $txt;
+    }
+    
 
-    /**
-     * Esta función AHORA solo se usará si el usuario NO está logueado
-     * e ingresa un DNI manualmente.
-     */
     private function findVotingPlace($dni, Request $request)
     {
         if (!is_numeric($dni)) {
@@ -118,18 +191,13 @@ class ChatbotController extends Controller
         }
 
         if ($foundUser) {
-            if ($foundUser['mesa'] !== null) {
-                $reply = "Según el padrón general, el DNI " . $dni . " vota en la **Mesa " . $foundUser['mesa'] . "**. (Nombre: " . $foundUser['nombre'] . ")";
-            } else {
-                $reply = "El DNI " . $dni . " (" . $foundUser['nombre'] . ") está en el padrón, pero no tiene una mesa asignada en la lista estática.";
-            }
             $request->session()->forget('chatbot_state');
-            return $reply;
-            
+            return $foundUser['mesa'] !== null
+                ? "Según el padrón, el DNI $dni vota en la **Mesa ".$foundUser['mesa']."**. (Nombre: ".$foundUser['nombre'].")"
+                : "El DNI $dni (".$foundUser['nombre'].") está en el padrón, pero no tiene mesa asignada.";
         } else {
             $request->session()->put('chatbot_state', 'awaiting_dni');
-            return 'No encontramos ese DNI en el padrón general. Por favor, verifica el número.';
+            return 'No encontramos ese DNI en el padrón general. Verifica el número.';
         }
     }
 }
-
