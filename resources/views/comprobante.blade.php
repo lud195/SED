@@ -198,37 +198,33 @@
                 <h2>Comprobante de Voto</h2>
             </div>
             
-            <!-- Cuerpo del Ticket -->
-            <div class="ticket-body">
-                <p>Tu voto ha sido registrado con el siguiente comprobante:</p>
-                <!-- NÚMERO DE COMPROBANTE -->
-                <h1>{{ $voto->user->numero_comprobante }}</h1>
+<!-- Cuerpo del Ticket -->
+<div class="ticket-body">
+    <p>Tu voto ha sido registrado con el siguiente comprobante:</p>
+    <!-- NÚMERO DE COMPROBANTE -->
+    <h1>{{ $numeroComprobante }}</h1>
 
+    <p><strong>Fecha:</strong> {{ now()->format('d/m/Y H:i') }} hs</p>
+</div>
 
-                
-                <!-- CORRECCIÓN: Comprueba si created_at existe antes de formatear -->
-                <p><strong>Fecha:</strong> {{ now()->format('d/m/Y H:i') }} hs</p>
+<!-- Acciones -->
+<div class="ticket-actions">
+    <!-- Botón de Email -->
+    <a href="{{ route('voto.enviarComprobante') }}" class="btn btn-secondary-custom">
+        <i class="bi bi-envelope"></i> Enviar copia al Email
+    </a>
 
-            </div>
-            
-            <!-- Acciones -->
-            <div class="ticket-actions">
-                <!-- Botón de Email (aún no funcional, solo visual) -->
-<a href="{{ route('voto.enviar', $voto->id) }}" class="btn btn-secondary-custom">
-    <i class="bi bi-envelope"></i> Enviar copia al Email
-</a>
+    <!-- Botón de Imprimir -->
+    <button onclick="window.print()" class="btn btn-secondary-custom">
+        <i class="bi bi-printer"></i> Imprimir o Guardar PDF
+    </button>
 
-                
-                <!-- Botón de Imprimir (o Guardar como PDF) -->
-                <button onclick="window.print()" class="btn btn-secondary-custom">
-                    <i class="bi bi-printer"></i> Imprimir o Guardar PDF
-                </button>
-                
-                <!-- Botón Finalizar -->
-                <a href="{{ route('voto.confirmado') }}" class="btn btn-primary-custom">
-                    Finalizar y Salir <i class="bi bi-arrow-right-circle-fill"></i>
-                </a>
-            </div>
+    <!-- Botón Finalizar -->
+    <a href="{{ route('voto.confirmado') }}" class="btn btn-primary-custom">
+        Finalizar y Salir <i class="bi bi-arrow-right-circle-fill"></i>
+    </a>
+</div>
+
 
         </div>
 
@@ -236,10 +232,14 @@
 
     <!-- FOOTER -->
     <footer>
-        <p>Soporte: <a href="mailto:soporte@votacionapp.com">soporte@votacionapp.com</a> | Tel: 0800-123-4567</p>
-        <p>© 2025 SED-. Gobierno de Misiones. Todos los derechos reservados.</p>
-        <p><a href="#">Política de privacidad</a> | <a href="#">Términos y condiciones</a></p>
-    </footer>
+    <p>Soporte: <a href="mailto:voto.digital1@gmail.com">voto.digital1@gmail.com</a></p>
+    <p>© 2025 SED. Gobierno de Misiones. Todos los derechos reservados.</p>
+    <p>
+        <a href="{{ route('privacidad') }}">Política de privacidad</a> | 
+        <a href="{{ route('terminos') }}">Términos y condiciones</a>
+    </p>
+</footer>
+
 
 </body>
 </html>

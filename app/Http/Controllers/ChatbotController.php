@@ -6,6 +6,8 @@ use Illuminate\Http\Request;
 use App\Http\Controllers\UserController; 
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Auth; 
+use App\Models\ChatMessage;
+
 
 class ChatbotController extends Controller
 {
@@ -20,6 +22,15 @@ class ChatbotController extends Controller
     {
         try {
             $messageRaw = $request->input('message');
+            ChatMessage::create([
+                'user_id'   => Auth::id(),
+                'user_name' => Auth::user()->name ?? null,
+                'sender'    => 'user',
+                'message'   => $messageRaw
+            ]);
+            
+            
+            
             $message = $this->normalize($messageRaw);
     
             $state = $request->session()->get('chatbot_state', '');
@@ -27,12 +38,21 @@ class ChatbotController extends Controller
     
             // Si estamos esperando DNI
             if ($state === 'awaiting_dni') {
-                $response = $this->findVotingPlace($messageRaw, $request);
+                ChatMessage::create([
+                    'user_id'   => Auth::id(),
+                    'user_name' => Auth::user()->name ?? null,
+                    'sender'    => 'bot',
+                    'message'   => $response
+                ]);
+                
+                
+                
                 return response()->json(['reply' => $response, 'show_menu' => false]);
             }
     
-            $inicio = new \DateTime("2025-10-25T09:00:00");
-            $fin = new \DateTime("2025-10-30T20:00:00");
+            $inicio = new \DateTime("2025-11-10 09:00:00");
+            $fin    = new \DateTime("2025-11-15 20:00:00");
+            
     
             // Preguntas y keywords
             $preguntas = [
@@ -48,8 +68,17 @@ class ChatbotController extends Controller
                 ],
                 'como_votar' => [
                     'keywords' => ['votar','cómo','hacer','proceso'],
-                    'response' => 'Es simple: 1. Revisá tus datos. 2. Seleccioná tu candidato. 3. Confirmá tu voto. 4. Generá tu comprobante. ¡Y listo!'
+                    'response' => function() {
+                        $user = Auth::user();
+                
+                        if (!$user || !$user->ha_votado) {
+                            return "Te faltan estos pasos: 1. Revisar tus datos. 2. Seleccionar tu candidato. 3. Confirmar tu voto. 4. Generar tu comprobante.";
+                        }
+                
+                        return "Ya completaste todos los pasos del proceso de votación.";
+                    }
                 ],
+                
                 'ha_votado' => [
                     'keywords' => ['ya vote','ya voté','voté','voto','votaste'],
                     'response' => $user && $user->ha_votado
@@ -153,9 +182,17 @@ class ChatbotController extends Controller
                 }
                 $response = $relacionadas
                     ? 'No entendí tu consulta exactamente. Quizás te interesen:<br>• '.implode('<br>• ', $relacionadas)
-                    : 'No entendí esa consulta. Puedes escribir otra pregunta.';
+                    : 'No entendí esa consulta. Puedes escribir otra pregunta. Seleccione alguna de las opciones';
                 $show_menu = false;
             }
+
+            ChatMessage::create([
+                'user_id'   => Auth::id(),
+                'user_name' => Auth::user()->name ?? null,
+                'sender'    => 'bot',
+                'message'   => $response
+            ]);
+            
     
             return response()->json(['reply' => $response, 'show_menu' => $show_menu]);
     

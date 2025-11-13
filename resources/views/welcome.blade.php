@@ -54,19 +54,78 @@
         /* Contenido principal */
         .section {
             max-width: 500px; /* Ancho para la tarjeta de bienvenida */
-            margin: 2.5rem auto;
+            margin: 2.5rem auto; /* Ajustado para dar espacio al logo de arriba */
             padding: 1rem;
             display: flex;
+            flex-direction: column; /* Cambiado a columna */
             justify-content: center;
             align-items: center;
             flex-grow: 1;
         }
         
-        /* Animación */
-        @keyframes fadeIn {
-          from { opacity: 0; transform: translateY(15px); }
-          to { opacity: 1; transform: translateY(0); }
+        /* ---------------------------------
+           --- ¡NUEVOS ESTILOS PARA LOGOS! ---
+           --------------------------------- */
+
+        /* ¡NUEVA ANIMACIÓN DE "SALTO"! */
+        @keyframes jump-in {
+            0% {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+            60% {
+                opacity: 1;
+                transform: translateY(-10px) scale(1.05);
+            }
+            80% {
+                transform: translateY(5px) scale(0.98);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
         }
+
+        /* Contenedor para el logo principal (LogoSED) */
+        .main-logo-container {
+            margin-bottom: 1.5rem; /* Espacio entre el logo y la tarjeta */
+            animation: jump-in 0.6s ease-out; /* Animación de salto */
+        }
+        .main-logo {
+            max-height: 140px; /* ¡TAMAÑO AUMENTADO! */
+            width: auto;
+        }
+
+        /* Contenedor para logos de instituciones (esquinas) */
+        .institution-logo-container {
+            position: fixed; /* Fija los logos en la pantalla */
+            bottom: 20px;
+            z-index: 100;
+            /* Animación de salto con retraso */
+            animation: jump-in 0.6s ease-out 0.3s; 
+            animation-fill-mode: both; /* Mantiene la opacidad 0 antes de animar */
+        }
+        .logo-left { left: 20px; }
+        .logo-right { right: 20px; }
+        
+        /* Fondo blanco circular (¡SIN AURA!) */
+        .institution-logo-bg {
+            background: #ffffff;
+            border-radius: 50%;
+            padding: 15px; /* Espacio blanco alrededor del logo */
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            /* Se quitó la animación 'pulseAura' */
+        }
+        .institution-logo-bg img {
+            height: 60px; /* Tamaño de los logos de instituciones */
+            width: auto;
+        }
+        /* --- FIN DE ESTILOS DE LOGOS --- */
+        
 
         /* Tarjeta de Bienvenida */
         .welcome-card {
@@ -74,9 +133,12 @@
             border-radius: 12px;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
             border-top: 4px solid var(--primary-celeste);
-            padding: 3rem 2.5rem; /* Más padding */
+            padding: 3rem 2.5rem;
             width: 100%;
-            animation: fadeIn 0.5s ease-out;
+            animation: jump-in 0.6s ease-out 0.1s; /* Animación de salto con retraso */
+            animation-fill-mode: both;
+            position: relative; 
+            z-index: 10;
         }
         
         .welcome-card h3 {
@@ -84,13 +146,8 @@
             font-weight: 700;
             font-size: 1.8rem;
         }
-
-        .welcome-card p {
-            color: #6c757d;
-            font-size: 1.1rem;
-        }
+        .welcome-card p { color: #6c757d; font-size: 1.1rem; }
         
-        /* Botón unificado */
         .btn-primary-custom {
             background-color: var(--primary-celeste);
             color: white;
@@ -110,7 +167,6 @@
             color: white;
         }
         
-        /* Toast unificado */
         .toast-custom {
             background-color: var(--primary-celeste);
             color: white;
@@ -118,16 +174,19 @@
 
         /* FOOTER */
         footer {
-          margin-top: 50px;
-          text-align: center;
-          color: #6c757d;
-          padding: 25px;
-          font-size: 0.9rem;
-          background: #ffffff;
-          border-top: 1px solid #e9ecef;
+            margin-top: 50px;
+            text-align: center;
+            color: #6c757d;
+            padding: 25px;
+            font-size: 0.9rem;
+            background: #ffffff;
+            border-top: 1px solid #e9ecef;
         }
         footer a { color: var(--primary-celeste); text-decoration: none; }
         footer a:hover { text-decoration: underline; }
+        
+
+
     </style>
 </head>
 <body class="d-flex flex-column min-vh-100">
@@ -139,9 +198,16 @@
 
     <!-- Contenido principal -->
     <div class="main-content section">
+        
+        <!-- Logo Principal (SED) -->
+        <div class="main-logo-container text-center">
+            <img src="{{ asset('img/LogoSED.png') }}" alt="Logo SED" class="main-logo">
+        </div>
+        
+        <!-- Tarjeta de Bienvenida -->
         <div class="welcome-card text-center">
             <h3 class="fw-bold mb-3">Bienvenido</h3>
-            <p class="lead mb-4">Seleccione un método de acceso para comenzar a votar de manera segura y confiable.</p>
+            <p class="lead mb-4">Inicie el proceso de reconocimiento.</p>
 
             <div class="d-grid gap-3">
                 <!-- Botón login facial -->
@@ -151,10 +217,29 @@
             </div>
         </div>
     </div>
+    
+    <!-- Logos Institucionales Flotantes -->
+    
+    <!-- Logo Izquierda (Cámara) -->
+    <div class="institution-logo-container logo-left">
+        <div class="institution-logo-bg">
+            <!-- Asegúrate que el nombre 'camara.png' sea correcto -->
+            <img src="{{ asset('img/camara.png') }}" alt="Logo Cámara de Representantes">
+        </div>
+    </div>
+    
+    <!-- Logo Derecha (Innovación) -->
+    <div class="institution-logo-container logo-right">
+        <div class="institution-logo-bg">
+            <!-- Asegúrate que el nombre 'innovavcion.png' sea correcto -->
+            <img src="{{ asset('img/innovavcion.png') }}" alt="Logo Innovación Misiones">
+        </div>
+    </div>
+    <!-- Fin Logos Flotantes -->
+
 
     <!-- Toast de confirmación de voto -->
     @if(session('success'))
-        <!-- Toast con color unificado -->
         <div id="voteToast" class="toast align-items-center text-white toast-custom border-0 position-fixed bottom-0 end-0 m-3" role="alert" aria-live="assertive" aria-atomic="true" style="z-index: 1050;">
             <div class="d-flex">
                 <div class="toast-body">
@@ -167,22 +252,28 @@
         <script>
             document.addEventListener('DOMContentLoaded', function() {
                 var toastEl = document.getElementById('voteToast');
-                var toast = new bootstrap.Toast(toastEl, { delay: 2500 });
-                toast.show();
-
-                setTimeout(() => {
-                    window.location.href = '/'; // redirige después del toast
-                }, 2500);
+                // Asegúrate que Bootstrap JS esté cargado si usas new bootstrap.Toast
+                if (typeof bootstrap !== 'undefined') {
+                    var toast = new bootstrap.Toast(toastEl, { delay: 2500 });
+                    toast.show();
+                } else {
+                    // Fallback si Bootstrap JS no está
+                    toastEl.style.display = 'block';
+                    setTimeout(() => { toastEl.style.display = 'none'; }, 2500);
+                }
             });
         </script>
     @endif
 
     <!-- FOOTER -->
     <footer>
-      <p>Soporte: <a href="mailto:soporte@votacionapp.com">soporte@votacionapp.com</a> | Tel: 0800-123-4567</p>
-      <p>© 2025 Sistema de Votación Digital. Gobierno de Misiones. Todos los derechos reservados.</p>
-      <p><a href="#">Política de privacidad</a> | <a href="#">Términos y condiciones</a></p>
-    </footer>
+    <p>Soporte: <a href="mailto:voto.digital1@gmail.com">voto.digital1@gmail.com</a></p>
+    <p>© 2025 SED. Gobierno de Misiones. Todos los derechos reservados.</p>
+    <p>
+        <a href="{{ route('privacidad') }}">Política de privacidad</a> | 
+        <a href="{{ route('terminos') }}">Términos y condiciones</a>
+    </p>
+</footer>
 
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>

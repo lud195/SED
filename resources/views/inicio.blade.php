@@ -310,177 +310,178 @@
       to { opacity: 1; transform: translateY(0); }
     }
     
-    /* ---------------------------------
-       --- ESTILOS CHATBOT ---
-       --------------------------------- */
-    #chatbot-btn {
-      position: fixed;
-      bottom: 25px;
-      right: 25px;
-      background: var(--primary-celeste);
-      color: white;
-      border: none;
-      border-radius: 50%;
-      width: 65px;
-      height: 65px;
-      font-size: 1.7rem;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
-      cursor: pointer;
-      z-index: 1000;
-      transition: transform 0.2s;
-    }
-    #chatbot-btn:hover { transform: scale(1.1); }
+   /* =====================================
+   CHATBOT ESTILO SED (CEL ESTE)
+   ===================================== */
 
-    #chatbot-btn svg {
-      width: 32px; 
-      height: 32px;
-      transition: transform 0.2s ease-out;
-    }
-    #chatbot-btn:hover svg {
-      transform: rotate(10deg);
-    }
+:root {
+    --celeste-sed: #0099e6; /* color principal */
+    --celeste-claro: #d9f0ff;
+    --celeste-medio: #73b8df;
+}
 
-    #chatbot-card {
-      position: fixed;
-      bottom: 95px;
-      right: 25px;
-      width: 350px;
-      max-height: 500px;
-      display: none;
-      border-radius: 16px;
-      overflow: hidden; 
-      box-shadow: 0 8px 35px rgba(0,0,0,0.25);
-      background: white;
-      z-index: 1000;
-      animation: fadeIn 0.3s ease-out;
-    }
-    
-    #chatbot-card > .card-body {
-        max-height: inherit; 
-    }
-    
-    #chat-header {
-    background: var(--primary-celeste);
+/* Botón flotante */
+#chatbot-btn {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 60px;
+    height: 60px;
+    background: var(--celeste-sed);
+    border-radius: 50%;
     color: white;
-    padding: 12px 15px;
+    border: none;
+    font-size: 1.7rem;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    z-index: 1000;
+    transition: transform 0.2s;
+}
+#chatbot-btn:hover { transform: scale(1.1); }
+
+/* Card */
+#chatbot-card {
+    position: fixed;
+    bottom: 95px;
+    right: 25px;
+    width: 380px;
+    max-height: 520px;
+    display: none;
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.25);
+    z-index: 1000;
+}
+
+/* Header */
+#chat-header {
+    background: var(--celeste-sed);
+    color: white;
+    padding: 15px;
     font-weight: 600;
     font-size: 1.1rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-    border-bottom-left-radius: 12px;
-    border-bottom-right-radius: 12px;
-    margin-top: 10px; /* separa del borde de la pantalla */
 }
 
-    #close-chat-btn {
-      background: none;
-      border: none;
-      color: white;
-      font-size: 1.5rem;
-      opacity: 0.8;
-      cursor: pointer;
-    }
-    #close-chat-btn:hover { opacity: 1; }
+/* Header con logo */
+#chat-header .head-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+#chat-header .head-left .logo-wrap {
+    width: 34px;
+    height: 34px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+#chat-header .head-left img {
+    width: 22px;
+}
 
-    #chat-messages {
-    flex: 1;
+/* Cerrar */
+#close-chat-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+/* Ventana chat */
+#chat-messages {
+    background: var(--celeste-claro);
+    padding: 15px;
+    height: 350px;
     overflow-y: auto;
-    padding: 12px;
-    background: #f8f9ff;
-    font-size: 0.95rem;
-    min-height: 300px; /* más alto */
-    max-height: 400px;
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    border-bottom: 1px solid #dee2e6;
+    gap: 12px;
 }
 
-    
-    .message {
-      padding: 10px 15px;
-      border-radius: 18px;
-      line-height: 1.4;
-      max-width: 85%;
-    }
-    .message.bot {
-    background: #e9ecef;
-    color: #333;
-    align-self: flex-start;
-    border-radius: 18px 18px 18px 4px;
+/* Burbuja */
+.message {
     padding: 10px 14px;
+    border-radius: 14px;
+    max-width: 82%;
+    font-size: 0.95rem;
+    line-height: 1.45;
 }
+
+/* Usuario */
 .message.user {
-    background: var(--primary-celeste);
+    background: var(--celeste-sed);
     color: white;
     align-self: flex-end;
-    border-radius: 18px 18px 4px 18px;
-    padding: 10px 14px;
-}
-    
-    .message.bot::before,
-.message.user::before {
-    content: '';
-    display: inline-block;
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    margin-right: 8px;
-    vertical-align: middle;
+    border-radius: 16px;
 }
 
-.message.bot::before {
-    background: url('/images/bot-icon.png') center/cover no-repeat;
+/* Bot */
+.message.bot {
+    background: #eef2f5;
+    color: #111;
+    align-self: flex-start;
 }
 
-.message.user::before {
-    background: url('/images/user-icon.png') center/cover no-repeat;
+/* Sugerencias */
+#chat-quick-replies {
+    background: white;
+    padding: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    border-top: 1px solid #d6d6d6;
 }
 
+.quick-reply {
+    background: var(--celeste-medio);
+    color: white;
+    border: none;
+    padding: 6px 13px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 0.82rem;
+    font-weight: 500;
+    transition: opacity .15s;
+}
+.quick-reply:hover { opacity: 0.85; }
 
-    #chat-quick-replies {
-      display: flex;
-      flex-wrap: wrap; 
-      gap: 8px;
-      padding: 0 12px 12px 12px;
-      border-bottom: 1px solid #dee2e6;
-    }
-    .quick-reply {
-      background: var(--light-celeste);
-      border: 1px solid var(--primary-celeste);
-      color: var(--primary-celeste);
-      padding: 5px 12px;
-      border-radius: 20px;
-      font-size: 0.85rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .quick-reply:hover {
-      background: var(--primary-celeste);
-      color: white;
-    }
-    
-    #chat-input-area {
-        background: #fff;
-    }
-    #chat-send-btn {
-      flex-shrink: 0;
-      border-radius: 50%;
-      width: 45px;
-      height: 45px;
-      background-color: var(--primary-celeste);
-      border-color: var(--primary-celeste);
-    }
-    #chat-send-btn:hover {
-        background-color: var(--dark-celeste);
-        border-color: var(--dark-celeste);
-    }
-    #chat-input {
-      border-radius: 20px;
-    }
+/* Input */
+#chat-input-area {
+    background: white;
+    padding: 12px;
+    display: flex;
+    gap: 8px;
+    border-top: 1px solid #d6d6d6;
+}
+#chat-input {
+    border-radius: 12px;
+    border: 1px solid #c7c7c7;
+}
+#chat-send-btn {
+    background: var(--celeste-sed);
+    border: none;
+    border-radius: 12px;
+    width: 48px;
+    color: white;
+}
+
+#chat-send-btn:hover { background: #0077c2; }
+
+#chatbot-card {
+    bottom: 50px !important;
+}
+
+#chatbot-btn {
+    bottom: 10px !important;
+}
+
 
     /* FOOTER */
     footer {
@@ -494,14 +495,51 @@
     }
     footer a { color: var(--primary-celeste); text-decoration: none; }
     footer a:hover { text-decoration: underline; }
+
+    .step-done {
+  border: 2px solid #28a745;
+  background: #e9fbe9;
+}
+.step-done i {
+  color: #28a745 !important;
+}
+
+/* ESTILOS PARA EL LOGO Y TITULO */
+.header-logo-title {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+#header-logo {
+    height: 40px;
+    width: auto;
+}
+/* ESTILOS PARA EL LOGO Y TITULO */
+.header-logo-title {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+#header-logo {
+    height: 40px;
+    width: auto;
+}
+
   </style>
 </head>
 <body>
 
   <!-- HEADER -->
   <div class="header">
-    <h2>SED - Sistema Electoral Digital</h2>
+    <div class="header-logo-title">
+        <img src="{{ asset('img/LogoSED.png') }}" alt="Logo SED" id="header-logo">
+        <h2>SED - Sistema Electoral Digital</h2>
+    </div>
+
     <div class="position-relative">
+
       <button id="user-btn"><i class="bi bi-person-fill fs-5"></i></button>
       
       <!-- MENÚ DESPLEGABLE (ACTUALIZADO) -->
@@ -572,47 +610,67 @@
     </div>
   </div>
 
-  <!-- SECCIÓN DE CÓMO VOTAR -->
-  <div class="section">
+  @php
+    $votoCompleto = Auth::user()->ha_votado ?? false;
+@endphp
+
+<div class="section">
     <h3 class="section-title">Cómo Votar</h3>
     <div class="steps">
-      <div class="step-card">
+
+      <div class="step-card step-done">
         <i class="bi bi-card-checklist"></i>
         <p>Revisa tus datos personales y mesa asignada.</p>
       </div>
-      <div class="step-card">
-        <i class="bi bi-hand-index-thumb"></i>
+
+      <div class="step-card {{ $votoCompleto ? 'step-done' : '' }}">
+      <i class="bi bi-hand-index-thumb"></i>
+
         <p>Selecciona tu candidato o propuesta.</p>
       </div>
-      <div class="step-card">
+
+      <div class="step-card {{ $votoCompleto ? 'step-done' : '' }}">
         <i class="bi bi-check-circle-fill"></i>
         <p>Confirma tu voto y genera un comprobante digital.</p>
       </div>
-      <div class="step-card">
+
+      <div class="step-card {{ $votoCompleto ? 'step-done' : '' }}">
         <i class="bi bi-shield-fill-check"></i>
         <p>Tu voto queda registrado de manera segura y anónima.</p>
       </div>
+
     </div>
-  </div>
+</div>
 
-  <!-- BOTÓN CHATBOT -->
-  <button id="chatbot-btn" aria-label="Abrir chat de ayuda">
-    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-chat-dots-fill" viewBox="0 0 16 16">
-      <path d="M16 8c0 3.866-3.582 7-8 7a9.06 9.06 0 0 1-2.347-.306c-.584.296-1.925.864-4.181 1.234-.2.032-.352-.176-.273-.362.354-.836.674-1.95.77-2.966C.744 11.37 0 9.76 0 8c0-3.866 3.582-7 8-7s8 3.134 8 7zM5 8a1 1 0 1 0-2 0 1 1 0 0 0 2 0zm4 0a1 1 0 1 0-2 0 1 1 0 0 0 2 0zm4 0a1 1 0 1 0-2 0 1 1 0 0 0 2 0z"/>
-    </svg>
-  </button>
 
-  <!-- CARD CHATBOT -->
- 
-  <div id="chatbot-card">
+<!-- BOTÓN CHATBOT -->
+<button id="chatbot-btn" aria-label="Abrir chat de ayuda">
+    <i class="bi bi-chat-dots-fill"></i>
+</button>
+
+<!-- CARD CHATBOT -->
+<div id="chatbot-card">
     <div class="card-body d-flex flex-column p-0">
+
         <div id="chat-header">
-            Asistente Virtual
+            <div class="head-left">
+                <div class="logo-wrap">
+                <img src="{{ asset('img/LogoSED.png') }}">
+
+                </div>
+                <div>
+                    <div style="font-size:1rem; font-weight:700;">Chatbot SED</div>
+                    <div style="font-size:0.8rem; opacity:0.9;">Agente Virtual</div>
+                </div>
+            </div>
+
             <button id="close-chat-btn">&times;</button>
         </div>
-        <div id="chat-messages" class="chat-window mb-0">
+
+        <div id="chat-messages">
             <div class="message bot">¡Hola {{ $usuario['nombre'] }}, ¿en qué puedo ayudarte?</div>
         </div>
+
         <div id="chat-quick-replies">
             <button class="quick-reply" data-message="¿En qué mesa voto?">¿En qué mesa voto?</button>
             <button class="quick-reply" data-message="¿Cómo votar?">¿Cómo votar?</button>
@@ -621,21 +679,28 @@
             <button class="quick-reply" data-message="Info Candidatos">Info Candidatos</button>
             <button class="quick-reply" data-message="Horarios">Horarios</button>
         </div>
-        <div id="chat-input-area" class="d-flex p-3">
-            <input type="text" id="chat-input" class="form-control me-2" placeholder="Escribe tu mensaje...">
-            <button class="btn btn-primary" id="chat-send-btn" type="button">
+
+        <div id="chat-input-area">
+            <input type="text" id="chat-input" class="form-control" placeholder="Escribe tu mensaje...">
+            <button id="chat-send-btn" class="btn">
                 <i class="bi bi-send-fill"></i>
             </button>
         </div>
+
     </div>
-  </div>
+</div>
+
 
   <!-- FOOTER -->
   <footer>
-    <p>Soporte: <a href="mailto:soporte@votacionapp.com">soporte@votacionapp.com</a> | Tel: 0800-123-4567</p>
-    <p>© 2025 Sistema de Votación Digital. Gobierno de Misiones. Todos los derechos reservados.</p>
-    <p><a href="#">Política de privacidad</a> | <a href="#">Términos y condiciones</a></p>
-  </footer>
+    <p>Soporte: <a href="mailto:voto.digital1@gmail.com">voto.digital1@gmail.com</a></p>
+    <p>© 2025 SED. Gobierno de Misiones. Todos los derechos reservados.</p>
+    <p>
+        <a href="{{ route('privacidad') }}">Política de privacidad</a> | 
+        <a href="{{ route('terminos') }}">Términos y condiciones</a>
+    </p>
+</footer>
+
 
   <!-- Scripts -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
@@ -651,10 +716,10 @@
         userMenu.style.display = 'none';
       }
     });
+// --- ESTADO DE VOTACIÓN (simple y claro) ---
+const inicio = new Date(2025, 10, 10, 9, 0);   // 10 nov 2025 09:00
+const fin    = new Date(2025, 10, 15, 20, 0);  // 12 nov 2025 20:00
 
-    // --- LÓGICA DEL ESTADO DE VOTACIÓN ---
-    const inicio = new Date("2025-10-25T09:00:00"); // Asegúrate que esta fecha sea correcta
-    const fin = new Date("2025-10-30T20:00:00");   // Asegúrate que esta fecha sea correcta
     const statusContainer = document.getElementById("voting-status-container");
     const statusMessage = document.getElementById("voting-status-message");
     const botonAbiertoHTML = `
@@ -777,4 +842,7 @@ if(errorAlert) {
 
 </body>
 </html>
+
+
+
 

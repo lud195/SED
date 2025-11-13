@@ -278,45 +278,57 @@
   
   <!-- FOOTER -->
   <footer>
-    <p>Soporte: <a href="mailto:soporte@votacionapp.com">soporte@votacionapp.com</a> | Tel: 0800-123-4567</p>
-    <p>© 2025 Sistema de Votación Digital. Gobierno de Misiones. Todos los derechos reservados.</p>
-    <p><a href="#">Política de privacidad</a> | <a href="#">Términos y condiciones</a></p>
-  </footer>
+    <p>Soporte: <a href="mailto:voto.digital1@gmail.com">voto.digital1@gmail.com</a></p>
+    <p>© 2025 SED. Gobierno de Misiones. Todos los derechos reservados.</p>
+    <p>
+        <a href="{{ route('privacidad') }}">Política de privacidad</a> | 
+        <a href="{{ route('terminos') }}">Términos y condiciones</a>
+    </p>
+</footer>
 
 
-  <script>
+<script>
 const statusDiv = document.getElementById("status");
 const userDataDiv = document.getElementById("userData");
 const video = document.getElementById("video");
 
+// --- PASOS CON IMÁGENES ---
+
 const steps = [
-  "Busca un lugar con buena iluminación, preferentemente luz de frente.",
-  "Colócate centrado frente a la cámara, sin objetos que tapen tu rostro.",
-  "Mantén una distancia de 40-60 cm de la cámara.",
-  "Cuando estés listo, inicia el reconocimiento."
+{ text: "Busca un lugar con buena iluminación, preferentemente luz de frente.", img: "/img/paso1.png" },
+{ text: "Colócate centrado frente a la cámara, sin objetos que tapen tu rostro.", img: "/img/paso2.png" },
+{ text: "Mantén una distancia de 40-60 cm de la cámara.", img: "/img/paso3.png" },
+{ text: "Cuando estés listo, inicia el reconocimiento.", img: "/img/paso4.jpeg" }
+
 ];
-let currentStep = 0;
+
 
 const stepContent = document.getElementById("stepContent");
+
 const nextBtn = document.getElementById("nextStep");
 
+let currentStep = 0;
 let detectionStreak = 0;
 let canvas, interval;
 let faceMatcher;
 let escaneoActivo = false; 
 
+// --- FUNCIÓN PARA MOSTRAR LOS PASOS ---
 function renderStep() {
-  // --- ¡MODIFICADO! Se añade ícono ---
+  const step = steps[currentStep];
   stepContent.innerHTML = `
     <div class="step-title">
       <i class="bi bi-card-checklist" style="font-size: 1.7rem;"></i>
       Paso ${currentStep + 1}
     </div>
-    <div class="step-text">${steps[currentStep]}</div>
+    <div class="step-text">${step.text}</div>
+    <img src="${step.img}" class="step-image" alt="Paso ${currentStep + 1}">
   `;
   nextBtn.innerText = currentStep === steps.length - 1 ? "Iniciar Reconocimiento" : "Siguiente";
 }
 
+
+// --- EVENTO DEL BOTÓN SIGUIENTE ---
 nextBtn.addEventListener("click", async () => {
   if (currentStep < steps.length - 1) {
     currentStep++;
@@ -324,7 +336,6 @@ nextBtn.addEventListener("click", async () => {
   } else {
     document.getElementById("steps").style.display = "none";
     video.style.display = "block";
-    // --- ¡MODIFICADO! Se añade clase .loading para el spinner ---
     statusDiv.innerHTML = "Solicitando cámara...";
     statusDiv.classList.add('loading');
     userDataDiv.innerHTML = "";
@@ -335,6 +346,7 @@ nextBtn.addEventListener("click", async () => {
   }
 });
 
+// Mostrar el primer paso al cargar
 renderStep();
 
 const labels = ['user0','user1','user2','user3','user4','user5','user6','user7',
@@ -342,15 +354,15 @@ const labels = ['user0','user1','user2','user3','user4','user5','user6','user7',
 
 async function cargarModelos() {
   // --- ¡MODIFICADO! Se añade clase .loading ---
-  statusDiv.innerHTML = "Cargando modelos...";
-  statusDiv.classList.add('loading');
+
   await Promise.all([
     faceapi.nets.tinyFaceDetector.loadFromUri('/models'),
     faceapi.nets.faceLandmark68Net.loadFromUri('/models'),
     faceapi.nets.faceRecognitionNet.loadFromUri('/models')
   ]);
   // --- ¡MODIFICADO! Se quita clase .loading ---
-  statusDiv.innerHTML = "✅ Modelos cargados.";
+
+  statusDiv.innerHTML = "Aguarde frente a la camara del dispositivo";
   statusDiv.classList.remove('loading');
 }
 

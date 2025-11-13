@@ -137,7 +137,7 @@ class UserController extends Controller
             'edad' => 16, 
             'email' => 'francisco.hororodeski@esim.edu.ar', 
             'dni' => '50114782',
-            'curso' => '3ro A',
+            'curso' => '3ro',
             'mesa' => null, // la mesa se asignará automáticamente cuando inicie sesión
         ],
 
@@ -174,7 +174,7 @@ class UserController extends Controller
             'edad' => 15,
             'email' => 'federico.duarte@esim.edu.ar',
             'dni' => '49992124',
-            'curso' => '3ro C',
+            'curso' => '3ro',
             'mesa' => null, // la mesa se asignará automáticamente cuando inicie sesión
         ],
 
@@ -192,7 +192,7 @@ class UserController extends Controller
             'edad' => 25,
             'email' => 'flavia.bojanovich@esim.edu.ar',
             'dni' => '33333333',
-            'curso' => '5to C',
+            'curso' => '1ro',
             'mesa' => null, // la mesa se asignará automáticamente cuando inicie sesión
         ],
 

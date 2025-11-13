@@ -5,9 +5,8 @@
     <title>Comprobante de Voto</title>
 </head>
 <body>
-    <h2>Comprobante de Voto</h2>
-    <p>Tu voto fue registrado correctamente.</p>
-    <p><strong>ID:</strong> {{ $voto->user->numero_comprobante }}</p>
-    <p><strong>Fecha:</strong> {{ now()->format('d/m/Y H:i') }}</p>
-    <p>Gracias por confiar en SED - Sistema Electoral Digital
+<p>Tu voto fue registrado correctamente.</p>
+<p>ID del comprobante: <strong>{{ $numeroComprobante }}</strong></p>
+<p>Gracias por participar en el Sistema de Votación Digital Misiones.</p>
+
 </html>

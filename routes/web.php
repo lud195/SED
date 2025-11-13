@@ -25,6 +25,15 @@ Route::get('/welcome', function () {
     return view('welcome');
 })->name('welcome');
 
+Route::get('/privacidad', function () {
+    return view('privacidad');
+})->name('privacidad');
+
+Route::get('/terminos', function () {
+    return view('terminos');
+})->name('terminos');
+
+
 
 // --- OTRAS RUTAS PÚBLICAS ---
 Route::get('/face-login', [FaceAuthController::class, 'index'])->name('login-facial');
@@ -33,6 +42,11 @@ Route::get('/api/labeled-images', [FaceAuthController::class, 'labeledImages']);
 Route::get('/api/user/{user}', [UserApiController::class, 'show']);
 Route::post('/chatbot', [ChatbotController::class, 'handle']);
 
+Route::match(['get','post'], '/estadisticas', [EstadisticasController::class, 'index'])
+     ->middleware('simple.auth');
+
+
+    
 
 /*
 |--------------------------------------------------------------------------
@@ -58,15 +72,13 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/voto-confirmado', [VotoController::class, 'mostrarConfirmacion'])->name('voto.confirmado');
     
     // --- ¡NUEVA RUTA! Ver mi comprobante ---
-    Route::get('/mi-comprobante', [VotoController::class, 'verMiComprobante'])->name('voto.mi_comprobante');
-    Route::get('/voto/enviar/{id}', [VotoController::class, 'enviarComprobante'])->name('voto.enviar');
+    Route::get('/mi-comprobante', [VotoController::class, 'mostrarComprobante'])->name('voto.mi_comprobante');
+
+    Route::get('/voto/enviar', [VotoController::class, 'enviarComprobante'])->name('voto.enviarComprobante');
 
     // ----------------------------------------
 
-    // Estadísticas
-    Route::get('/estadisticas', [EstadisticasController::class, 'index'])->name('estadisticas');
-
-    
+ 
 
 });
 

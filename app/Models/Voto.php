@@ -11,12 +11,13 @@ class Voto extends Model
 
     public $timestamps = false;
 
-    protected $fillable = ['user_id', 'nombre_candidato', 'partido_candidato', 'numero_comprobante'];
+    protected $fillable = [
+        'nombre_candidato',
+        'partido_candidato',
+        'numero_comprobante'
+    ];
+}
 
-    public function user()
-{
-    return $this->belongsTo(User::class);
-}
-}
+
 
 

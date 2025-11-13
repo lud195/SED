@@ -5,17 +5,16 @@ namespace App\Mail;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Queue\SerializesModels;
-use App\Models\Voto;
 
 class ComprobanteVotoMail extends Mailable
 {
     use Queueable, SerializesModels;
 
-    public $voto;
+    public $numeroComprobante;
 
-    public function __construct(Voto $voto)
+    public function __construct(string $numeroComprobante)
     {
-        $this->voto = $voto;
+        $this->numeroComprobante = $numeroComprobante;
     }
 
     public function build()

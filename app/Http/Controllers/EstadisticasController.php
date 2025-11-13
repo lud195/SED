@@ -10,38 +10,57 @@ class EstadisticasController extends Controller
 {
     public function index()
     {
-        // Obtener todos los cursos
-        $cursos = User::select('curso')->distinct()->pluck('curso');
+        // Traer lista REAL de alumnos del UserController
+        $userController = new UserController();
+        $listaReal = $userController->getUsersArray();
+
+        // Agrupar alumnos reales por curso
+        $alumnosRealesPorCurso = [];
+
+        foreach ($listaReal as $u) {
+            $curso = $u['curso'];
+            if (!isset($alumnosRealesPorCurso[$curso])) {
+                $alumnosRealesPorCurso[$curso] = 0;
+            }
+            $alumnosRealesPorCurso[$curso]++;
+        }
+
+        // Candidatos por curso (tu boleta)
+        $candidatosPorCurso = [
+            '1ro' => ['Partido Aventura','Movimiento Joven','Frente Futuro','Voto en blanco'],
+            '2do' => ['Alianza Saber','Partido Avance','Nuevo Horizonte','Voto en blanco'],
+            '3ro' => ['Frente Unidad','Partido Innovación','Cultura y Cambio','Voto en blanco'],
+            '4to' => ['Revolución Verde','Fuerza Estudiantil','Progreso','Voto en blanco'],
+            '5to' => ['Líderes del Mañana','Alianza Evolución','Renovación Total','Voto en blanco'],
+        ];
 
         $data = [];
 
-        foreach ($cursos as $curso) {
-            // Cantidad de usuarios registrados por curso
-            $registrados = User::where('curso', $curso)->count();
+        foreach ($alumnosRealesPorCurso as $curso => $totalReales) {
 
-            // Cantidad de usuarios que votaron por curso
-            $votaron = Voto::whereIn('user_id', User::where('curso', $curso)->pluck('id'))->count();
+            // Usuarios que votaron (BD)
+            $votaron = User::where('curso', $curso)
+                ->where('ha_votado', true)
+                ->count();
 
-            // Cantidad de votos por candidato en ese curso
-            $candidatos = Voto::whereIn('user_id', User::where('curso', $curso)->pluck('id'))
-                               ->select('nombre_candidato')
-                               ->selectRaw('COUNT(*) as total')
-                               ->groupBy('nombre_candidato')
-                               ->pluck('total','nombre_candidato');
+            // Votos a candidatos de ese curso
+            $votosCandidatos = [];
+            if (isset($candidatosPorCurso[$curso])) {
+                $votosCandidatos = Voto::whereIn('nombre_candidato', $candidatosPorCurso[$curso])
+                    ->select('nombre_candidato')
+                    ->selectRaw('COUNT(*) AS total')
+                    ->groupBy('nombre_candidato')
+                    ->pluck('total', 'nombre_candidato');
+            }
 
             $data[$curso] = [
-                'registrados' => $registrados,
+                'registrados_reales' => $totalReales,
                 'votaron' => $votaron,
-                'candidatos' => $candidatos
+                'candidatos' => $votosCandidatos,
+                'porcentaje' => $totalReales > 0 ? round(($votaron / $totalReales) * 100, 2) : 0
             ];
         }
 
         return view('estadisticas', compact('data'));
-
-        
     }
-
-
-    
 }
-
