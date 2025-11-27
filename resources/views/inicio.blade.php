@@ -717,8 +717,8 @@
       }
     });
 // --- ESTADO DE VOTACIÓN (simple y claro) ---
-const inicio = new Date(2025, 10, 10, 9, 0);   // 10 nov 2025 09:00
-const fin    = new Date(2025, 10, 15, 20, 0);  // 12 nov 2025 20:00
+const inicio = new Date(2025, 10, 01, 9, 0);   // 10 nov 2025 09:00
+const fin    = new Date(2025, 11, 7, 20, 0);  // 12 nov 2025 20:00
 
     const statusContainer = document.getElementById("voting-status-container");
     const statusMessage = document.getElementById("voting-status-message");

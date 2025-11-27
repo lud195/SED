@@ -277,5 +277,26 @@
 
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  // Referencia al enlace/botón de ingresar
+  const enlaceIngresar = document.querySelector('a[href="/face-login"]');
+
+  // Detecta la tecla I
+  document.addEventListener("keydown", e => {
+    if (e.key.toLowerCase() === "i") {
+      if (enlaceIngresar) {
+        enlaceIngresar.click(); // Simula clic en Ingresar
+      }
+    }
+  });
+
+});
+</script>
+
+
+
 </body>
 </html>

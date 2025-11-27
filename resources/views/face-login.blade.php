@@ -350,7 +350,7 @@ nextBtn.addEventListener("click", async () => {
 renderStep();
 
 const labels = ['user0','user1','user2','user3','user4','user5','user6','user7',
-'user8','user9','user10', 'user11','user13','user14','user15','user16','user17','user18','user19', 'user20', 'user22'];
+'user8','user9','user10', 'user11','user13','user14','user15','user16','user17','user18','user19', 'user20', 'user22', 'user23', 'user24', 'user25', 'user26', 'user27', 'user28', 'user29'];
 
 async function cargarModelos() {
   // --- ¡MODIFICADO! Se añade clase .loading ---
@@ -575,6 +575,16 @@ function reiniciarDeteccion(){
   statusDiv.classList.add('loading');
   userDataDiv.innerHTML = '';
 }
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  document.addEventListener("keydown", (e) => {
+    if (e.key.toLowerCase() === "d") {
+      const btn = document.querySelector(".btn-siguiente");
+      if (btn) btn.click();
+    }
+  });
+});
 </script>
 
 </body>

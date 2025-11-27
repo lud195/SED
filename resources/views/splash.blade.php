@@ -203,8 +203,10 @@
 
         <h1>Sistema Electoral Digital</h1>
         <p>Bienvenido</p>
+        
         <a href="{{ route('welcome') }}" class="btn-empezar">Empezar</a>
     </div>
+    
 
     <!-- Logos Institucionales Flotantes --><div class="institution-logo-container logo-left">
         <div class="institution-logo-bg">
@@ -216,5 +218,50 @@
             <img src="{{ asset('img/innovavcion.png') }}" alt="Logo Innovación Misiones">
         </div>
     </div>
-    <!-- Fin Logos Flotantes --></body>
+    <!-- Fin Logos Flotantes -->
+
+</body>
+<!-- Notificación flotante lateral -->
+<div id="mensaje-flotante" style="
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: rgba(0, 123, 255, 0.95);
+    color: white;
+    padding: 1rem 1.5rem;
+    border-radius: 20px;
+    box-shadow: 0 0 15px rgba(0, 123, 255, 0.6);
+    font-size: 1rem;
+    font-weight: 500;
+    z-index: 2000;
+    opacity: 0;
+    transform: translateX(50px);
+    transition: all 0.5s ease;
+">
+    Si quieres escuchar la versión guiada,<br>presiona <strong>S</strong> para sí o <strong>N</strong> para no.
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+    const botonEmpezar = document.querySelector(".btn-empezar"); // referencia al botón
+
+    document.addEventListener("keydown", function(event) {
+        const tecla = event.key.toLowerCase();
+
+        if (tecla === "e") {                 // si se presiona la letra E
+            if (botonEmpezar) {             // si el botón existe
+                botonEmpezar.click();       // simula clic
+            }
+        }
+    });
+
+});
+</script>
+
+
+
+
+
+
 </html>

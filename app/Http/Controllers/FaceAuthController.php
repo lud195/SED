@@ -17,7 +17,7 @@ class FaceAuthController extends Controller
     public function labeledImages()
     {
         return response()->json([
-            ['id' => 0, 'dni' => '', 'foto' => url('images/usero.jpg')],
+            ['id' => 0, 'dni' => '', 'foto' => url('images/user0.jpg')],
             ['id' => 1, 'dni' => '', 'foto' => url('images/user1.jpg')],
             ['id' => 2, 'dni' => '', 'foto' => url('images/user2.jpg'), 'curso' => ''],
             ['id' => 3, 'dni' => '', 'foto' => url('images/user3.jpg')],
@@ -39,6 +39,13 @@ class FaceAuthController extends Controller
             ['id' => 20, 'dni' => '', 'foto' => url('images/user20.jpg')],
             ['id' => 21, 'dni' => '', 'foto' => url('')],
             ['id' => 22, 'dni' => '', 'foto' => url('images/user22.jpg')],
+            ['id' => 23, 'dni' => '', 'foto' => url('images/user23.jpg')],
+            ['id' => 24, 'dni' => '', 'foto' => url('images/user24.jpg')],
+            ['id' => 25, 'dni' => '', 'foto' => url('images/user25.jpg')],
+            ['id' => 26, 'dni' => '', 'foto' => url('images/user26.jpg')],
+            ['id' => 26, 'dni' => '', 'foto' => url('images/user27.jpg')],
+            ['id' => 26, 'dni' => '', 'foto' => url('images/user28.jpg')],
+            ['id' => 26, 'dni' => '', 'foto' => url('images/user29.jpg')],
         ]);
     }
 

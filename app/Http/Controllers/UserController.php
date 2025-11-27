@@ -162,7 +162,7 @@ class UserController extends Controller
         'user19' => [
             'nombre' => 'PIRIZ, VITALE LUCIANO',
             'edad' => 17,
-            'email' => 'luciano.piriz@esi.edu.ar',
+            'email' => 'vitale.piriz@esim.edu.ar',
             'dni' => '48950772',
             'curso' => '5to',
             'mesa' => null, // la mesa se asignará automáticamente cuando inicie sesión
@@ -178,21 +178,72 @@ class UserController extends Controller
             'mesa' => null, // la mesa se asignará automáticamente cuando inicie sesión
         ],
 
-        'user21' => [
-            'nombre' => 'PIRIZ VITALE, LORENZO', 
-            'edad' => 14, 
-            'email' => 'lorenzopirizvitale@gmail.com', 
-            'dni' => '50661165',
-            'curso' => '2do',
-            'mesa' => null, // la mesa se asignará automáticamente cuando inicie sesión
-        ],
-
         'user22' => [
             'nombre' => 'FLAVIA, BOJANOVICH',
             'edad' => 25,
-            'email' => 'flavia.bojanovich@esim.edu.ar',
-            'dni' => '33333333',
-            'curso' => '1ro',
+            'email' => 'flabojanovich@gmail.com',
+            'dni' => '40413234',
+            'curso' => '4ro',
+            'mesa' => null, // la mesa se asignará automáticamente cuando inicie sesión
+        ],
+
+        'user23' => [
+            'nombre' => 'LISANDRO, RIOS PEREZ',
+            'edad' => 32,
+            'email' => 'riopereli0902@gmail.com',
+            'dni' => '36060592',
+            'curso' => '4ro',
+            'mesa' => null, // la mesa se asignará automáticamente cuando inicie sesión
+        ],
+
+        'user24' => [
+            'nombre' => 'MELISA, AGUILERA',
+            'edad' => 37,
+            'email' => 'aguileramelina@gmail.com',
+            'dni' => '33414129',
+            'curso' => '4ro',
+            'mesa' => null, // la mesa se asignará automáticamente cuando inicie sesión
+        ],
+
+        'user25' => [
+            'nombre' => 'RAMOS, DANIEL OSCAR',
+            'edad' => 37,
+            'email' => 'profedanielramos@gmail.com',
+            'dni' => '24679899',
+            'curso' => '4ro',
+            'mesa' => null, // la mesa se asignará automáticamente cuando inicie sesión
+        ],
+
+        'user26' => [
+            'nombre' => 'EDGARDO RUBÉN MATTOS',
+            'edad' => 49,
+            'email' => 'ingenieromattos@gmail.com',
+            'dni' => '24537849',
+            'curso' => '4ro',
+            'mesa' => null, // la mesa se asignará automáticamente cuando inicie sesión
+        ],
+        'user27' => [
+            'nombre' => 'AIZCORBE, FABIANA HARUNO',
+            'edad' => 31,
+            'email' => 'fabianaaizcorbe03@gmail.com',
+            'dni' => '36060178',
+            'curso' => '2do',
+            'mesa' => null, // la mesa se asignará automáticamente cuando inicie sesión
+        ],
+        'user28' => [
+            'nombre' => 'JULIAN AUGUSTO GARCÍA',
+            'edad' => 31,
+            'email' => 'julianaugustogarcia@gmail.com',
+            'dni' => '37691008',
+            'curso' => '2do',
+            'mesa' => null, // la mesa se asignará automáticamente cuando inicie sesión
+        ],
+        'user29' => [
+            'nombre' => 'QUIROGA ROCIO MARIANA',
+            'edad' => 41,
+            'email' => 'roquiroga@esim.edu.ar',
+            'dni' => '30845925',
+            'curso' => '2do',
             'mesa' => null, // la mesa se asignará automáticamente cuando inicie sesión
         ],
 
