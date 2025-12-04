@@ -46,6 +46,7 @@ class FaceAuthController extends Controller
             ['id' => 26, 'dni' => '', 'foto' => url('images/user27.jpg')],
             ['id' => 26, 'dni' => '', 'foto' => url('images/user28.jpg')],
             ['id' => 26, 'dni' => '', 'foto' => url('images/user29.jpg')],
+            ['id' => 26, 'dni' => '', 'foto' => url('images/user30.jpg')]
         ]);
     }
 

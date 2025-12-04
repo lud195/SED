@@ -247,6 +247,15 @@ class UserController extends Controller
             'mesa' => null, // la mesa se asignará automáticamente cuando inicie sesión
         ],
 
+        'user30' => [
+            'nombre' => 'MAURO SEBASTIAN GRAZIADEI',
+            'edad' => 41,
+            'email' => 'maurograziadei@esim.edu.ar',
+            'dni' => '29091741',
+            'curso' => '2do',
+            'mesa' => null, // la mesa se asignará automáticamente cuando inicie sesión
+        ],
+
     ];
 
 
